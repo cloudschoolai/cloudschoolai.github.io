@@ -1,0 +1,40 @@
+/* Cloud School network bar: links each microsite to the sitemap, its hub, its parent,
+   its sub-sites and its sibling sites. Same file on every Cloud School microsite.
+   Source: github.com/cloudschoolai/sitemap (network/). Do not edit per site. */
+
+.csai-net {
+  display: block; box-sizing: border-box; width: 100%; margin: 0; padding: 28px 0 30px;
+  background: #070b14; color: #cbd5e1; border-top: 1px solid rgba(148, 163, 184, .18);
+  font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: left; position: relative; z-index: 1; clear: both;
+}
+.csai-net *, .csai-net *::before, .csai-net *::after { box-sizing: border-box; }
+.csai-net a { color: #7dd3fc; text-decoration: none; }
+.csai-net a:hover { color: #e0f2fe; text-decoration: underline; }
+.csai-net a:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; border-radius: 4px; }
+.csai-net__in { width: min(calc(100% - 32px), 1160px); margin: 0 auto; }
+
+.csai-net__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0 0 18px; padding: 0; list-style: none; font-size: 13px; }
+.csai-net__crumbs li { margin: 0; padding: 0; color: #94a3b8; }
+.csai-net__crumbs li + li::before { content: "/"; margin: 0 9px; color: #475569; }
+.csai-net__crumbs [aria-current] { color: #f1f5f9; font-weight: 600; }
+
+.csai-net__sec { margin: 0 0 16px; }
+.csai-net__sec:last-child { margin-bottom: 0; }
+.csai-net__h { margin: 0 0 8px; padding: 0; color: #94a3b8; font: 600 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
+
+.csai-net__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.csai-net__cards li { margin: 0; padding: 0; }
+.csai-net__cards a { display: block; height: 100%; padding: 12px 14px; border: 1px solid rgba(148, 163, 184, .2); border-radius: 10px; background: rgba(15, 23, 42, .7); }
+.csai-net__cards a:hover { border-color: rgba(56, 189, 248, .6); text-decoration: none; }
+.csai-net__cards b { display: block; color: #f1f5f9; font-size: 14px; font-weight: 600; }
+.csai-net__cards code { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0 4px; color: #7dd3fc; font: 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: none; padding: 0; }
+.csai-net__cards span { display: block; color: #94a3b8; font-size: 12.5px; }
+
+.csai-net__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.csai-net__chips li { margin: 0; padding: 0; }
+.csai-net__chips a, .csai-net__chips strong { display: inline-block; padding: 5px 11px; border: 1px solid rgba(148, 163, 184, .25); border-radius: 999px; font-size: 13px; background: rgba(15, 23, 42, .6); }
+.csai-net__chips strong { color: #0b1120; background: #7dd3fc; border-color: #7dd3fc; font-weight: 600; }
+.csai-net__chips a:hover { border-color: #38bdf8; text-decoration: none; }
+
+@media print { .csai-net { display: none; } }

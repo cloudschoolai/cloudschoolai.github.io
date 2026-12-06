@@ -1,0 +1,18 @@
+/* CloudSchool.ai brand for MkDocs Material sites (palette primary/accent: custom).
+   Source: github.com/cloudschoolai/sitemap network/brand. Brand guide: https://brand.cloudschool.ai */
+:root > * {
+  --md-primary-fg-color: #08284F;
+  --md-primary-fg-color--light: #154B8C;
+  --md-primary-fg-color--dark: #051A34;
+  --md-primary-bg-color: #FFFFFF;
+  --md-accent-fg-color: #0787F6;
+  --md-accent-fg-color--transparent: rgba(7, 135, 246, .1);
+  --md-typeset-a-color: #0670D2;
+  --md-text-font: "Inter";
+  --md-code-font: "JetBrains Mono";
+}
+[data-md-color-scheme="slate"] { --md-hue: 222; --md-typeset-a-color: #7DD3FC; }
+.md-header__button.md-logo img { height: 1.6rem; }
+[data-md-color-scheme="default"] .md-typeset h1, [data-md-color-scheme="default"] .md-typeset h2,
+[data-md-color-scheme="default"] .md-typeset h3 { color: #08284F; }
+.md-typeset h1 { font-weight: 700; letter-spacing: -0.02em; }

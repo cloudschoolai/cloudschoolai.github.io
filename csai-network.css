@@ -1,5 +1,5 @@
-/* Cloud School network bar: links each microsite to the sitemap, its hub, its parent,
-   its sub-sites and its sibling sites. Same file on every Cloud School microsite.
+/* CloudSchool network bar: links each microsite to the sitemap, its hub, its parent,
+   its sub-sites and its sibling sites. Same file on every CloudSchool microsite.
    Source: github.com/cloudschoolai/sitemap (network/). Do not edit per site. */
 
 .csai-net {
@@ -38,3 +38,9 @@
 .csai-net__chips a:hover { border-color: #38bdf8; text-decoration: none; }
 
 @media print { .csai-net { display: none; } }
+
+/* CloudSchool.ai brand row (logo + "Part of CloudSchool.ai") at the foot of the bar. */
+.csai-net__brand { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(148, 163, 184, .18); }
+.csai-net__brand img { display: block; height: 30px; width: auto; }
+.csai-net__brand p { margin: 0; color: #94a3b8; font-size: 13px; }
+.csai-net .csai-net__brand a:hover { text-decoration: none; }

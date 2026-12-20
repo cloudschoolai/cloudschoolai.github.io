@@ -1,7 +1,9 @@
 /*!
  * CloudSchool assistant: one AI search and support agent for every CloudSchool site.
  * Answers come only from CloudSchool content (assist.cloudschool.ai), with links to the pages used.
- * "Talk to a person" sends the question to help@cloudschool.ai.
+ * "Talk to a person" sends the question to the CloudSchool team.
+ * Click-to-mail: <a href="https://cloudschool.ai/#contact" data-csai-mail="help">help [at] cloudschool [dot] ai</a>
+ *   opens mailto: only on click, so no address sits in the page for spam harvesters (optional data-csai-domain).
  *
  * Added to every site by github.com/cloudschoolai/sitemap network/build.py (CSAI-BRAND head block):
  *   <script src="/brand/csai-assist.js" defer></script>
@@ -12,6 +14,16 @@
 (function () {
   'use strict';
   if (window.CsaiAssist) return;
+
+  // Click-to-mail: links carry data-csai-mail="help" (+ optional data-csai-domain) and a readable
+  // "help [at] cloudschool [dot] ai" text; the real address only exists for the moment of the click.
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('[data-csai-mail]') : null;
+    if (!a || ev.button > 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    ev.preventDefault();
+    var d = a.getAttribute('data-csai-domain') || ['cloudschool', 'ai'].join('.');
+    window.location.href = 'mail' + 'to:' + a.getAttribute('data-csai-mail') + String.fromCharCode(64) + d;
+  });
   var script = document.currentScript;
   var cfg = window.CsaiAssistConfig || {};
   var API = ((script && script.getAttribute('data-api')) || cfg.api || 'https://assist.cloudschool.ai').replace(/\/$/, '');
@@ -29,10 +41,10 @@
       nogrounding: "I couldn't find this on CloudSchool sites, so I won't guess. A person can help.",
       error: "Sorry, the assistant isn't available right now. Please try again, or talk to a person.",
       limited: 'Too many questions in a minute. Please wait a moment.',
-      human: 'Talk to a person', humanIntro: 'Send your question to the CloudSchool team at help@cloudschool.ai. Add your e-mail so we can reply.',
+      human: 'Talk to a person', humanIntro: 'Send your question to the CloudSchool team. Add your e-mail so we can reply.',
       name: 'Name (optional)', email: 'E-mail (to get a reply)', message: 'Your question', submit: 'Send to the team', back: 'Back to chat',
-      sent: 'Thanks, your question is with the CloudSchool team. We reply by e-mail from help@cloudschool.ai.',
-      sentNoMail: 'Thanks, your question is saved. If you need a fast reply, e-mail help@cloudschool.ai.',
+      sent: 'Thanks, your question is with the CloudSchool team. We reply by e-mail.',
+      sentNoMail: 'Thanks, your question is saved for the CloudSchool team. For a faster reply, e-mail help [at] cloudschool [dot] ai.',
       badEmail: 'Please check the e-mail address.', privacy: 'AI answers can be wrong. Check the linked pages.',
       examples: ['What free courses does CloudSchool offer?', 'Where do I start with RAG?', 'How do I contact CloudSchool?']
     },
@@ -46,10 +58,10 @@
       nogrounding: 'Δεν το βρήκα στους ιστότοπους του CloudSchool, οπότε δεν θα μαντέψω. Ένας άνθρωπος μπορεί να βοηθήσει.',
       error: 'Ο βοηθός δεν είναι διαθέσιμος αυτή τη στιγμή. Δοκίμασε ξανά ή μίλησε με άνθρωπο.',
       limited: 'Πολλές ερωτήσεις μέσα σε ένα λεπτό. Περίμενε λίγο.',
-      human: 'Μίλησε με άνθρωπο', humanIntro: 'Στείλε την ερώτησή σου στην ομάδα του CloudSchool (help@cloudschool.ai). Πρόσθεσε το e-mail σου για να σου απαντήσουμε.',
+      human: 'Μίλησε με άνθρωπο', humanIntro: 'Στείλε την ερώτησή σου στην ομάδα του CloudSchool. Πρόσθεσε το e-mail σου για να σου απαντήσουμε.',
       name: 'Όνομα (προαιρετικό)', email: 'E-mail (για απάντηση)', message: 'Η ερώτησή σου', submit: 'Αποστολή στην ομάδα', back: 'Πίσω στη συζήτηση',
-      sent: 'Ευχαριστούμε, η ερώτησή σου στάλθηκε στην ομάδα του CloudSchool. Απαντάμε με e-mail από το help@cloudschool.ai.',
-      sentNoMail: 'Ευχαριστούμε, η ερώτησή σου καταχωρήθηκε. Για γρήγορη απάντηση γράψε στο help@cloudschool.ai.',
+      sent: 'Ευχαριστούμε, η ερώτησή σου στάλθηκε στην ομάδα του CloudSchool. Θα σου απαντήσουμε με e-mail.',
+      sentNoMail: 'Ευχαριστούμε, η ερώτησή σου καταχωρήθηκε για την ομάδα του CloudSchool. Για πιο γρήγορη απάντηση γράψε στο help [at] cloudschool [dot] ai.',
       badEmail: 'Έλεγξε τη διεύθυνση e-mail.', privacy: 'Οι απαντήσεις AI μπορεί να έχουν λάθη. Έλεγξε τις σελίδες-πηγές.',
       examples: ['Τι δωρεάν μαθήματα προσφέρει το CloudSchool;', 'Από πού να ξεκινήσω με το RAG;', 'Πώς επικοινωνώ με το CloudSchool;']
     }
